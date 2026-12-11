@@ -1,8 +1,16 @@
 import os
+from pathlib import Path
 
+# Three cheap ingredients (cabbage, salted butter, lemon), one technique:
+# leave the wedges untouched in foaming butter until they turn mahogany.
 TEXT = "Char thick wedges from 1/2 cabbage in 40g foaming salted butter, untouched till mahogany; baste, squeeze over 1/2 lemon—silky, smoky-sweet, steakhouse-bright."
 
-out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(TEXT + "\n")
+
+def main() -> None:
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
